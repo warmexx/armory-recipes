@@ -166,8 +166,13 @@ do
     end
 
     TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, function(tooltip, data)
-        if ( (tooltip == GameTooltip or tooltip == ItemRefTooltip) and data and data.id ) then
-            EnhanceItemTooltip(tooltip, data.id)
+        if ( tooltip ~= GameTooltip and tooltip ~= ItemRefTooltip ) then
+            return
+        end
+        -- A secret item ID cannot be compared or used as a key
+        local id = data and data.id
+        if ( id and not issecretvalue(id) ) then
+            EnhanceItemTooltip(tooltip, id)
         end
     end)
 
