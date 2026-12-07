@@ -4,6 +4,8 @@
 ## Version: @project-version@
 ## Author: Warmexx [Neighbours]
 ## Dependencies: Armory
+## Group: Armory
+## IconTexture: Interface\AddOns\Armory\Artwork\Logo
 ## X-Date: @project-date-iso@
 ## X-Donate: PayPal:warmexx AT wow-neighbours DOT com
 ## X-Website: https://github.com/warmexx/armory-recipes
