@@ -128,6 +128,15 @@ local function FilterRecipes(recipes)
     return filteredRecipes
 end
 
+local MAX_CRAFTERS = 3
+
+local function FormatCrafters(crafters, showAll)
+    if ( showAll or #crafters <= MAX_CRAFTERS ) then
+        return table.concat(crafters, ", ")
+    end
+    return format("%s +%d", table.concat(crafters, ", ", 1, MAX_CRAFTERS), #crafters - MAX_CRAFTERS)
+end
+
 local currentItemID = nil
 local function EnhanceItemTooltip(tooltip, itemID)
     if ( currentItemID ~= itemID ) then
@@ -145,7 +154,7 @@ local function EnhanceItemTooltip(tooltip, itemID)
         end
 
         for _, recipe in ipairs(filteredRecipes) do
-            tooltip:AddDoubleLine(format("%s (%d)", recipe.name, recipe.count), table.concat(recipe.crafters, ", "), 1, 1, 1)
+            tooltip:AddDoubleLine(format("%s (%d)", recipe.name, recipe.count), FormatCrafters(recipe.crafters, IsAltKeyDown()), 1, 1, 1)
         end
     end
 end
