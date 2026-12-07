@@ -42,13 +42,26 @@ local function AddCrafters(recipes)
     Armory:SelectProfile(currentProfile)
 end
 
+-- A stored reagent holds its item ID, the quantity and the item IDs of its quality tiers
+local function IsReagent(reagent, reagentID)
+    if ( reagent[1] == reagentID ) then
+        return true
+    end
+    for i = 3, #reagent do
+        if ( reagent[i] == reagentID ) then
+            return true
+        end
+    end
+    return false
+end
+
 local function GetReagentQuantity(recipe, reagentID)
     local reagents = recipe.Reagents
     if ( reagents ) then
         for i = 1, #reagents do
-            local qualityReagents = { ArmoryDbEntry.Load(reagents[i]) }
-            if ( tContains(qualityReagents, reagentID) ) then
-                return qualityReagents[2]
+            local reagent = { ArmoryDbEntry.Load(reagents[i]) }
+            if ( IsReagent(reagent, reagentID) ) then
+                return reagent[2]
             end
         end
     end
