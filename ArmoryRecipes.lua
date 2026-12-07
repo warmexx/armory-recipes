@@ -168,4 +168,18 @@ do
     end
     GameTooltip:HookScript("OnHide", ClearCache)
     ItemRefTooltip:HookScript("OnHide", ClearCache)
+
+    -- Switch between the summary and the details as soon as Alt is pressed or released
+    local frame = CreateFrame("Frame")
+    frame:RegisterEvent("MODIFIER_STATE_CHANGED")
+    frame:SetScript("OnEvent", function(self, event, key)
+        if ( key ~= "LALT" and key ~= "RALT" ) then
+            return
+        end
+        for _, tooltip in ipairs({ GameTooltip, ItemRefTooltip }) do
+            if ( tooltip:IsShown() and tooltip:GetItem() ) then
+                tooltip:RefreshData()
+            end
+        end
+    end)
 end
