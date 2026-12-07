@@ -144,9 +144,8 @@ do
     end
 
     TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, function(tooltip, data)
-        if (tooltip == GameTooltip or tooltip == ItemRefTooltip) then
-            local _, _, id = tooltip:GetItem()
-            EnhanceItemTooltip(tooltip, id)
+        if ( (tooltip == GameTooltip or tooltip == ItemRefTooltip) and data and data.id ) then
+            EnhanceItemTooltip(tooltip, data.id)
         end
     end)
 end
