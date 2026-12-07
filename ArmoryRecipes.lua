@@ -161,4 +161,11 @@ do
             EnhanceItemTooltip(tooltip, data.id)
         end
     end)
+
+    -- Rebuild the recipes the next time an item is shown, so newly learned recipes and characters appear
+    local function ClearCache()
+        currentItemID = nil
+    end
+    GameTooltip:HookScript("OnHide", ClearCache)
+    ItemRefTooltip:HookScript("OnHide", ClearCache)
 end
